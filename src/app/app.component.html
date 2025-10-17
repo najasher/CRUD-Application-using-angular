@@ -1,0 +1,83 @@
+<div class="main">
+  <div class="forms">
+    <form [formGroup]="form" (ngSubmit)="onsubmit(form)" class="f1">
+      <h1 class="head">FORM</h1>
+
+      <!-- first Name -->
+      <div class="form-group">
+        <input type="text" name="FirstName" placeholder="First Name" class="input1" formControlName="FirstName">
+        <div *ngIf="submit && f['FirstName'].errors?.['required']" class="error-message">
+          <div>Firstname is required</div>
+        </div>
+      </div>
+
+      <!-- last Name -->
+      <div class="form-group">
+        <input type="text" name="LastName" placeholder="Last Name" class="input1" formControlName="LastName">
+        <div *ngIf="submit && f['LastName'].errors?.['required']" class="error-message">
+          <div>Lastname is required</div>
+        </div>
+      </div>
+
+      <!-- gender -->
+      <div class="form-group">
+        <label style="margin-left: 30px;">Gender:</label>
+        <input type="radio" name="gender" value="male" formControlName="gender" class="radio">
+        <label>Male</label>
+        <input type="radio" name="gender" value="female" formControlName="gender" class="radio">
+        <label>Female</label>
+      </div>
+
+      <!-- skills (Checkboxes) -->
+      <!-- <div class="form-group">
+        <label style="margin-left: 30px;">Choose your skills:</label>
+        <div class="checkbox-group">
+          <div *ngFor="let skill of skillsList">
+            <input type="checkbox" formcontrolName="skills" [value]="skill.id" (change)="onSkillChange($event, skill.name)" class="checkbox">
+            <label>{{ skill.name }}</label>
+          </div>
+        </div>
+        <div *ngIf="submit && f['skills'].errors?.['required']" class="error-message">
+          <div>At least one skill must be selected</div>
+        </div>
+      </div> -->
+
+      <!-- technology -->
+      <div class="form-group">
+        <label style="margin-left: 30px;">Choose a technology:</label>
+        <select name="technology" formControlName="technology" class="select">
+          <option value="angular">Angular</option>
+          <option value="php">PHP</option>
+          <option value=".net">.NET</option>
+        </select>
+      </div>
+
+      <!-- skill and Mark Inputs -->
+      <div class="form-group">
+        <input type="text" formControlName="skill" placeholder="Skill" class="skill">
+        <input type="number" formControlName="mark" placeholder="Mark" class="skill" style="margin-left: 10px;">
+      </div>
+
+      <!-- formArray  -->
+      <div formArrayName="skills2" class="additional-skills">
+        <div *ngFor="let item of skills2.controls; let i = index" [formGroupName]="i" class="skill-group">
+          <input type="text" formControlName="skills" class="skill" placeholder="Additional Skill">
+          <input type="number" formControlName="mark" class="skill" placeholder="Mark" style="margin-left: 10px;">
+          <hr>
+        </div>
+        <button type="button" (click)="addskill()" class="add">Add </button>
+      </div>
+
+      <!-- submit Button -->
+      <div class="form-group">
+        <button type="submit" class="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+  <app-form-table [formData]="formData" (onedit)="ONedit($event)"  ></app-form-table>
+  
+
+</div>
+
+  
+ 
